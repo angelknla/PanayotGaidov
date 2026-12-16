@@ -9,6 +9,7 @@ import styles from './HomePage.module.css';
 
 const projectImageSizes =
   '(min-width: 82rem) 37rem, (min-width: 52rem) 46vw, min(92vw, 100vw - 2.5rem)';
+const featureImageSizes = '(min-width: 82rem) 75rem, min(92vw, 100vw - 2.5rem)';
 
 const HomePage = ({ locale }: { locale: Locale }) => {
   const copy = siteCopy[locale];
@@ -50,7 +51,7 @@ const HomePage = ({ locale }: { locale: Locale }) => {
               {...work.artwork}
               className={styles.projectImage}
               alt={work.artwork.alt[locale]}
-              sizes={projectImageSizes}
+              sizes={featured ? featureImageSizes : projectImageSizes}
             />
           </figure>
         ) : (
@@ -62,7 +63,7 @@ const HomePage = ({ locale }: { locale: Locale }) => {
     );
 
     return featured ? (
-      <article className={styles.projectRow}>{tiles}</article>
+      <article className={styles.featuredFilm}>{tiles}</article>
     ) : (
       <Link
         aria-labelledby={titleId}

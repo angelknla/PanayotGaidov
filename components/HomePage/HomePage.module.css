@@ -31,6 +31,25 @@
   list-style: none;
 }
 
+.featuredFilm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "preview" "copy";
+}
+
+.featuredFilm .projectCopy {
+  max-width: 45rem;
+  padding: clamp(1.25rem, 3.2vw, 2.5rem) 0 0;
+}
+
+.featuredFilm .projectFrame::before {
+  aspect-ratio: 16 / 10;
+}
+
+.featuredFilm .projectImage {
+  object-position: 50% 46%;
+}
+
 .projectRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -229,6 +248,10 @@
 }
 
 @media (min-width: 52rem) {
+  .featuredFilm .projectFrame::before {
+    aspect-ratio: 5 / 2;
+  }
+
   .projectRow {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas: "preview copy";
