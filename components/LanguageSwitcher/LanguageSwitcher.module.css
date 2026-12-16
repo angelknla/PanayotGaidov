@@ -1,0 +1,40 @@
+.flag {
+  display: inline-block;
+  width: 1.65rem;
+  height: 1.65rem;
+  flex: 0 0 auto;
+  border: 1px solid #251f1b28;
+  border-radius: 50%;
+  background-position: center;
+  background-size: cover;
+}
+
+.en {
+  background-image: url("../../assets/flags/en.webp");
+}
+
+.bg {
+  background-image: linear-gradient(#fff 33.33%, #00966e 33.33% 66.67%, #d62612 66.67%);
+}
+
+.options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.6rem;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 0.2rem;
+}
+
+.option:hover,
+.option[aria-current="true"] {
+  background: var(--surface);
+}

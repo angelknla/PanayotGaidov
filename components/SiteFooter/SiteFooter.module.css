@@ -1,0 +1,73 @@
+.footer {
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "brand copy" ". links";
+  align-items: start;
+  gap: 0.25rem clamp(0.75rem, 2.75vw, 1.125rem);
+  max-width: calc(var(--page-width) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(0.85rem, 1.8vw, 1.35rem) var(--gutter);
+}
+
+.brand {
+  grid-area: brand;
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+}
+
+.copy {
+  grid-area: copy;
+}
+
+.copy h2 {
+  font-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.375rem);
+}
+
+.copy p {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+
+.links a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 650;
+  text-decoration-thickness: 1px;
+}
+
+.iconLink {
+  min-width: 2.75rem;
+  justify-content: center;
+}
+
+.iconLink:hover {
+  background: var(--border);
+}
+
+@media (min-width: 52rem) {
+  .inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "brand copy links";
+    column-gap: clamp(1rem, 2.75vw, 2rem);
+    align-items: center;
+  }
+}

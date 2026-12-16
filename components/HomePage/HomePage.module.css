@@ -1,0 +1,264 @@
+.page {
+  --gallery-gap: clamp(0.6rem, 1.2vw, 1rem);
+  --gallery-padding: clamp(1.25rem, 3.35vw, 3rem);
+  max-width: calc(var(--page-width) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: 0 var(--gutter) clamp(2rem, 5vw, 4.5rem);
+}
+
+.work {
+  padding-block: clamp(2.65rem, 6vw, 5.25rem) clamp(2rem, 5vw, 4rem);
+}
+
+.work > h2 {
+  margin-bottom: clamp(1rem, 2.1vw, 1.75rem);
+}
+
+.moreWork {
+  margin-top: clamp(1.85rem, 3.75vw, 3.25rem);
+}
+
+.workCategory {
+  margin-bottom: clamp(0.9rem, 1.8vw, 1.35rem);
+  font-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.625rem);
+}
+
+.projectGallery {
+  display: grid;
+  gap: clamp(1.3rem, 4vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projectRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gallery-gap);
+  grid-template-areas: "copy" "preview";
+}
+
+.projectLink,
+.projectLink:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.projectFrame,
+.projectExcerpt {
+  grid-area: preview;
+  margin: 0;
+}
+
+.projectFrame {
+  position: relative;
+  background: var(--surface);
+}
+
+.projectFrame::before {
+  display: block;
+  aspect-ratio: 16 / 9;
+  content: "";
+}
+
+.projectImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.projectCopy,
+.projectExcerpt {
+  padding: var(--gallery-padding);
+}
+
+.projectCopy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.72rem;
+}
+
+.projectExcerpt {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: var(--accent-hover);
+  color: var(--background);
+  font: 400 clamp(1.1rem, 0.95rem + 0.65vw, 1.5rem) / 1.5 var(--font-heading);
+  text-wrap: pretty;
+}
+
+.projectExcerpt p {
+  max-width: 35ch;
+}
+
+.projectGallery > :nth-child(odd) .projectExcerpt {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.kind {
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 650;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.credit {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.summary {
+  color: var(--muted);
+}
+
+.projectCopy .projectAction {
+  margin-top: 0.2rem;
+  margin-inline-start: -0.5rem;
+  padding-inline: 0.5rem;
+}
+
+.projectCopy .projectAction:is(:hover, :focus-visible),
+.projectLink:focus-visible .projectAction {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: var(--background);
+}
+
+.credits {
+  padding-block: clamp(2.65rem, 6vw, 5.25rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.educationHeading {
+  font: 650 1.13rem / 1.25 var(--font-body);
+  color: var(--text);
+  letter-spacing: normal;
+}
+
+.creditList,
+.education {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creditList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(1.4rem, 3vw, 2.2rem);
+  gap: 1.6rem clamp(2rem, 6vw, 4.5rem);
+}
+
+.creditList li {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.creditTitle {
+  margin-bottom: 0.4rem;
+}
+
+.creditList .summary {
+  max-width: 58ch;
+  margin-top: 0.65rem;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1.75rem, 5.3vw, 4.5rem);
+  padding: clamp(1.5rem, 5.1vw, 4.25rem);
+  background: var(--surface);
+}
+
+.aboutCopy {
+  max-width: 34rem;
+}
+
+.aboutCopy p {
+  margin-top: 1rem;
+  color: var(--muted);
+  font: 400 clamp(1.0625rem, 0.95rem + 0.4vw, 1.225rem) / 1.62 var(--font-heading);
+}
+
+.aboutPortraits {
+  display: flex;
+  align-items: flex-start;
+  width: min(100%, 28rem);
+  margin: 0;
+}
+
+.aboutPortrait {
+  height: auto;
+}
+
+.aboutPortrait:first-child {
+  position: relative;
+  z-index: 1;
+  width: 51%;
+  margin-top: clamp(1.05rem, 4vw, 3.25rem);
+  box-shadow: 0 0.65rem 1.5rem #251f1b26;
+}
+
+.aboutPortrait:last-child {
+  width: 57%;
+  margin-inline-start: -8%;
+}
+
+.educationHeading {
+  margin-top: 1.75rem;
+}
+
+.education li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 52rem) {
+  .projectRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "preview copy";
+  }
+
+  .projectGallery {
+    gap: var(--gallery-gap);
+  }
+
+  .projectGallery > :nth-child(odd) .projectRow {
+    grid-template-areas: "copy preview";
+  }
+
+  .about {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .aboutCopy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .aboutPortraits {
+    width: min(43%, 28rem);
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .creditList {
+    grid-template-columns: 1fr;
+  }
+}

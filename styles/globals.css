@@ -1,0 +1,153 @@
+@import "@fontsource-variable/source-sans-3";
+@import "@fontsource/pt-serif/400.css";
+
+:root {
+  --background: #f8f7f5;
+  --surface: #efedeb;
+  --text: #251f1b;
+  --muted: #65574d;
+  --border: #dedbd8;
+  --accent: #47433f;
+  --accent-hover: #302e2c;
+  --white: #fff9f0;
+  --font-heading: "PT Serif", Georgia, serif;
+  --font-body: "Source Sans 3 Variable", "Segoe UI", sans-serif;
+  --heading-display: clamp(2.5rem, 1.5rem + 4.65vw, 6.15rem);
+  --heading-page: clamp(2.25rem, 1.55rem + 3vw, 3.7rem);
+  --heading-section: clamp(1.75rem, 1.45rem + 1vw, 2.25rem);
+  --heading-item: clamp(1.375rem, 1.1rem + 1.04vw, 1.9375rem);
+  --page-width: 75rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --header-height: 4.625rem;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 100svh;
+  background: var(--background);
+  color: var(--text);
+  font: 1.0625rem / 1.55 var(--font-body);
+}
+
+#main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: var(--heading-page);
+  letter-spacing: -0.036em;
+}
+
+h2 {
+  font-size: var(--heading-section);
+  letter-spacing: -0.03em;
+}
+
+h3,
+h4 {
+  font-size: var(--heading-item);
+  letter-spacing: -0.025em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+.action-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.action-link:hover {
+  color: var(--accent-hover);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: #302e2c24;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.65rem 1rem;
+  transform: translateY(-150%);
+  background: var(--text);
+  color: var(--white);
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+  color: var(--white);
+}
+
+.status-page {
+  box-sizing: content-box;
+  max-width: 47rem;
+  margin: 0 auto;
+  padding: clamp(4rem, 11vw, 9rem) var(--gutter);
+}
+
+.status-page p {
+  margin-block: 1rem 1.5rem;
+  color: var(--muted);
+}

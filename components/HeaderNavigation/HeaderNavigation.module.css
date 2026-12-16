@@ -1,0 +1,127 @@
+.nav {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 1.5rem;
+}
+
+.sectionLinks {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.7rem);
+}
+
+.sectionLinks a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--header-link, var(--text));
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.sectionLinks a:hover {
+  color: var(--header-link-hover, var(--accent));
+  text-decoration: underline;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chevron {
+  width: 0.32rem;
+  height: 0.32rem;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-0.12rem) rotate(45deg);
+  opacity: 0.65;
+}
+
+.downloads {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.downloads a {
+  display: grid;
+  padding: 0.48rem 0.72rem;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0.2rem;
+}
+
+.downloads a:hover {
+  background-color: var(--surface);
+}
+
+.downloads small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.mobileTrigger {
+  display: none;
+}
+
+.sectionLinks a:focus-visible,
+.mobileTrigger:focus-visible {
+  outline-color: var(--header-focus, var(--accent));
+}
+
+@media (max-width: 47.99rem) {
+  .mobileTrigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.75rem;
+    padding: 0 0.15rem 0 0.5rem;
+    border: 0;
+    background: transparent;
+    font-weight: 650;
+  }
+
+  .menuIcon {
+    width: 0.9rem;
+    height: 0.42rem;
+    border-block: 1px solid currentColor;
+  }
+
+  .nav {
+    --header-link: initial;
+    --header-link-hover: initial;
+    --header-focus: initial;
+    --menu-plain-hover: initial;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    padding: 0.85rem var(--gutter) 1.1rem;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav[data-open="true"] {
+    display: grid;
+  }
+
+  .sectionLinks {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .actions {
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 0.8rem;
+  }
+}
