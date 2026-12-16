@@ -11,10 +11,6 @@
   border-bottom: 1px solid #ffffff30;
 }
 
-:global(body:has([data-hero-cover])) .header {
-  margin-block-end: calc(-1 * (var(--header-height) + 1px));
-}
-
 .inner {
   display: grid;
   grid-template-columns: auto 1fr;

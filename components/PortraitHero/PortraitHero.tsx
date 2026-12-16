@@ -6,7 +6,7 @@ import styles from './PortraitHero.module.css';
 
 // The cover image can extend beyond the viewport width when the hero is tall.
 const portraitSizes =
-  '(max-width: 767px) max(100vw, clamp(28rem, 72svh, 38rem)), max(100vw, clamp(56rem, 137svh, 87rem))';
+  '(max-width: 767px) max(100vw, clamp(26.5rem, 79.5svh - 4.75rem, 37.5rem)), max(100vw, clamp(58rem, 166.5svh - 10.5rem, 96rem))';
 
 const PortraitHero = ({ locale }: { locale: Locale }) => {
   const copy = siteCopy[locale];
@@ -14,7 +14,7 @@ const PortraitHero = ({ locale }: { locale: Locale }) => {
   const [givenName, surname] = copy.name.split(' ');
 
   return (
-    <section className={styles.hero} aria-labelledby="name" data-hero-cover>
+    <section className={styles.hero} aria-labelledby="name">
       <div className={styles.artwork}>
         <ProjectImage
           className={styles.portrait}
