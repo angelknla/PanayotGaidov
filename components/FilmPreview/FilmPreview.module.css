@@ -1,0 +1,56 @@
+.preview {
+  position: relative;
+  isolation: isolate;
+}
+
+.preview[data-active="true"] {
+  z-index: 1;
+}
+
+.preview[data-active="true"] :is([data-preview-still], .overlay) {
+  transform: scale(var(--project-hover-scale));
+}
+
+.preview[data-active="true"] [data-preview-still] {
+  box-shadow: var(--project-hover-shadow);
+}
+
+.overlay {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0 var(--film-preview-bottom, auto);
+  inset-inline: 0;
+  aspect-ratio: var(--film-preview-ratio, 16 / 9);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  container-type: size;
+}
+
+.overlay[data-playing="true"] {
+  opacity: 1;
+}
+
+.overlay iframe {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: max(100cqw, calc(100cqh * 16 / 9));
+  height: max(100cqh, calc(100cqw * 9 / 16));
+  border: 0;
+  transform: translate(-50%, -50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview [data-preview-still] {
+    transition:
+      transform var(--project-hover-transition),
+      box-shadow var(--project-hover-transition);
+  }
+
+  .overlay {
+    transition:
+      transform var(--project-hover-transition),
+      opacity 90ms ease;
+  }
+}

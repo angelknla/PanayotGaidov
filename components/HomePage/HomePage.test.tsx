@@ -2,31 +2,59 @@ import { render, screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import HomePage from './HomePage';
 
-it('places screen credits before the four selected projects in the current locale', () => {
+it('orders the localized galleries, keeps project images clickable and combines the bio and CVs', () => {
   render(<HomePage locale="bg" />);
 
   expect(screen.getByRole('heading', { level: 1, name: 'Панайот Гайдов' })).toBeInTheDocument();
   expect(
-    screen
-      .getAllByRole('heading', { level: 2 })
-      .slice(0, 2)
-      .map((heading) => heading.textContent)
-  ).toEqual(['Кино и телевизия', 'Избрани проекти']);
-  const credits = within(screen.getByRole('region', { name: 'Кино и телевизия' }));
-  expect(credits.getByRole('heading', { name: 'The Comforting Hero' })).toBeInTheDocument();
-  expect(credits.getByRole('heading', { name: 'Airport' })).toBeInTheDocument();
-  const work = within(screen.getByRole('region', { name: 'Избрани проекти' }));
-  expect(work.getByText('България · 2022 г. · 5 мин 32 сек')).toBeInTheDocument();
-  expect(work.getByRole('link', { name: 'Повече за филма' })).toHaveAttribute(
-    'href',
-    '/bg/work/you-have-your-mothers-eyes'
-  );
-  const gamesAndFiction = within(work.getByRole('region', { name: 'Игри и литература' }));
-  expect(gamesAndFiction.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+    screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)
+  ).toEqual(['Игри', 'Литература', 'Кино и телевизия', 'Автобиография']);
+  const games = within(screen.getByRole('region', { name: 'Игри' }));
+  expect(games.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
     '/bg/work/the-making-of-a-voyvoda',
     '/bg/work/the-great-nefarious-revision',
-    '/bg/work/some-of-these-myths-are-true',
+    '#fiction',
   ]);
-  const about = within(screen.getByRole('region', { name: 'За мен' }));
-  expect(about.getAllByRole('img')).toHaveLength(2);
+  expect(
+    within(games.getByRole('link', { name: 'Раждането на войвода' })).getByRole('img')
+  ).toBeInTheDocument();
+  expect(games.getByRole('heading', { name: 'The Great Nefarious Revision' })).toHaveAttribute(
+    'lang',
+    'en'
+  );
+  expect(games.getByText(/Мисля, следователно съществувам/)).toBeInTheDocument();
+  const fiction = within(screen.getByRole('region', { name: 'Литература' }));
+  expect(fiction.getByRole('link', { name: 'Някои от тези митове са истина' })).toHaveAttribute(
+    'href',
+    '/bg/work/some-of-these-myths-are-true'
+  );
+  expect(fiction.getByText(/Бабите гледаха набъбващата галактика/)).toBeInTheDocument();
+
+  const film = within(screen.getByRole('region', { name: 'Кино и телевизия' }));
+  expect(film.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
+    'Имаш очите на майка си',
+    'Героят утешител',
+    'Летище',
+  ]);
+  const featured = film.getByRole('link', { name: 'Имаш очите на майка си' });
+  expect(featured).toHaveAttribute('href', '/bg/work/you-have-your-mothers-eyes');
+  expect(within(featured).getByRole('img')).toBeInTheDocument();
+  expect(within(featured).getByText('България · 2022 г. · 5 мин 32 сек')).toBeInTheDocument();
+  const producerLabel = 'Автобиография на творчески продуцент';
+  expect(film.getByRole('link', { name: producerLabel })).toHaveAttribute(
+    'href',
+    '/cv/Panayot-Gaidov-CV.pdf'
+  );
+  expect(film.getByRole('link', { name: 'Към игрите' })).toHaveAttribute('href', '#games');
+
+  const cv = within(screen.getByRole('region', { name: 'Автобиография' }));
+  expect(cv.getByText('Royal Holloway, University of London')).toHaveAttribute('lang', 'en');
+  expect(cv.getByText('McGill University')).toHaveAttribute('lang', 'en');
+  expect(cv.getAllByRole('img')).toHaveLength(2);
+  const writer = cv.getByRole('link', { name: 'Автобиография на писател' });
+  const producer = cv.getByRole('link', { name: producerLabel });
+  expect(writer).toHaveAttribute('href', '/cv/Panayot-Gaidov-Writer-CV.pdf');
+  expect(producer).toHaveAttribute('href', '/cv/Panayot-Gaidov-CV.pdf');
+  expect(writer).toHaveAttribute('download');
+  expect(producer).toHaveAttribute('download');
 });

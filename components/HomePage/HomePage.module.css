@@ -14,13 +14,21 @@
   margin-bottom: clamp(1rem, 2.1vw, 1.75rem);
 }
 
-.moreWork {
-  margin-top: clamp(1.85rem, 3.75vw, 3.25rem);
+.work + .work {
+  border-top: 1px solid var(--border);
 }
 
-.workCategory {
-  margin-bottom: clamp(0.9rem, 1.8vw, 1.35rem);
-  font-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.625rem);
+.sectionActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.sectionActions > :last-child {
+  margin-inline-start: auto;
 }
 
 .projectGallery {
@@ -29,6 +37,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.featurePreview {
+  --film-preview-ratio: 16 / 10;
 }
 
 .featuredFilm {
@@ -43,7 +55,7 @@
 }
 
 .featuredFilm .projectFrame::before {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: var(--film-preview-ratio);
 }
 
 .featuredFilm .projectImage {
@@ -51,10 +63,61 @@
 }
 
 .projectRow {
+  --project-hover-scale: 1.01;
+  --project-hover-shadow: 0 0.45rem 1.3rem #251f1b20;
+  --project-hover-transition: 380ms cubic-bezier(0.25, 0, 0.3, 1);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--gallery-gap);
   grid-template-areas: "copy" "preview";
+}
+
+.projectRow,
+.projectExcerpt {
+  position: relative;
+  isolation: isolate;
+}
+
+.projectRow::before,
+.projectExcerpt::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.projectRow::before {
+  background: var(--background);
+}
+
+@media (hover: hover) {
+  .projectRow:is(:hover, :focus-visible) {
+    z-index: 1;
+  }
+
+  .projectRow:is(:hover, :focus-visible)::before {
+    box-shadow: var(--project-hover-shadow);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .projectRow::before {
+    transition:
+      transform var(--project-hover-transition),
+      box-shadow var(--project-hover-transition);
+  }
+
+  .projectRow .projectFrame,
+  .projectRow .projectExcerpt::before {
+    transition: transform var(--project-hover-transition);
+  }
+
+  .projectRow:is(:hover, :focus-visible)::before,
+  .projectRow:is(:hover, :focus-visible) .projectFrame,
+  .projectRow:is(:hover, :focus-visible) .projectExcerpt::before {
+    transform: scale(var(--project-hover-scale));
+  }
 }
 
 .projectLink,
@@ -106,10 +169,13 @@
   display: grid;
   align-content: center;
   justify-items: center;
-  background: var(--accent-hover);
   color: var(--background);
   font: 400 clamp(1.1rem, 0.95rem + 0.65vw, 1.5rem) / 1.5 var(--font-heading);
   text-wrap: pretty;
+}
+
+.projectExcerpt::before {
+  background: var(--project-excerpt-background, var(--accent-hover));
 }
 
 .projectExcerpt p {
@@ -117,7 +183,7 @@
 }
 
 .projectGallery > :nth-child(odd) .projectExcerpt {
-  background: var(--surface);
+  --project-excerpt-background: var(--surface);
   color: var(--text);
 }
 
@@ -145,16 +211,15 @@
   padding-inline: 0.5rem;
 }
 
-.projectCopy .projectAction:is(:hover, :focus-visible),
-.projectLink:focus-visible .projectAction {
+.projectLink:is(:hover, :focus-visible) .projectAction {
   border-color: var(--accent-hover);
   background: var(--accent-hover);
   color: var(--background);
 }
 
-.credits {
-  padding-block: clamp(2.65rem, 6vw, 5.25rem);
-  border-bottom: 1px solid var(--border);
+.projectLink:is(:hover, :focus-visible) h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
 }
 
 .educationHeading {
@@ -211,6 +276,25 @@
   font: 400 clamp(1.0625rem, 0.95rem + 0.4vw, 1.225rem) / 1.62 var(--font-heading);
 }
 
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.downloads li {
+  display: grid;
+  justify-items: start;
+}
+
+.downloads small {
+  margin-top: 0.3rem;
+  color: var(--muted);
+}
+
 .aboutPortraits {
   display: flex;
   align-items: flex-start;
@@ -248,8 +332,8 @@
 }
 
 @media (min-width: 52rem) {
-  .featuredFilm .projectFrame::before {
-    aspect-ratio: 5 / 2;
+  .featurePreview {
+    --film-preview-ratio: 5 / 2;
   }
 
   .projectRow {

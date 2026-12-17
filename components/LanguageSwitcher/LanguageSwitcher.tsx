@@ -18,10 +18,11 @@ const LanguageSwitcher = ({
   const pathname = usePathname();
   const router = useRouter();
   const choices = [locale, locale === 'en' ? 'bg' : 'en'] as const;
+  const names = languageNames[locale];
 
   return (
     <MenuDisclosure
-      label={`${label} (${languageNames[locale]})`}
+      label={`${label} (${names[locale]})`}
       trigger={<span aria-hidden="true" className={`${styles.flag} ${styles[locale]}`} />}
       openOnHover
     >
@@ -37,7 +38,7 @@ const LanguageSwitcher = ({
                   href={href}
                   prefetch={false}
                   hrefLang={choice}
-                  lang={choice}
+                  lang={locale === 'bg' ? 'bg' : choice}
                   aria-current={current ? 'true' : undefined}
                   className={styles.option}
                   onNavigate={(event) => {
@@ -52,7 +53,7 @@ const LanguageSwitcher = ({
                   }}
                 >
                   <span aria-hidden="true" className={`${styles.flag} ${styles[choice]}`} />
-                  {languageNames[choice]}
+                  {names[choice]}
                 </Link>
               </li>
             );

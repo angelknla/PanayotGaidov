@@ -1,3 +1,4 @@
+import FilmPreview from '@components/FilmPreview/FilmPreview';
 import ProjectImage from '@components/ProjectImage/ProjectImage';
 import { homeHref, type Locale } from '@data/locales';
 import { siteCopy } from '@data/site';
@@ -9,16 +10,36 @@ import styles from './WorkPage.module.css';
 const filmStillSizes =
   '(min-width: 79rem) 36rem, (min-width: 52rem) 46vw, min(92vw, 100vw - 2.5rem)';
 
-const renderRun = ({ text, style }: SampleRun, index: number) => {
-  if (style === 'em') return <em key={index}>{text}</em>;
-  if (style === 'sup') return <sup key={index}>{text}</sup>;
+const renderRun = ({ text, style, lang }: SampleRun, index: number) => {
+  if (style === 'em')
+    return (
+      <em key={index} lang={lang}>
+        {text}
+      </em>
+    );
+  if (style === 'sup')
+    return (
+      <sup key={index} lang={lang}>
+        {text}
+      </sup>
+    );
+  if (lang)
+    return (
+      <span key={index} lang={lang}>
+        {text}
+      </span>
+    );
   return text;
 };
 
 const WorkPage = ({ locale, work }: { locale: Locale; work: Work }) => {
   const site = siteCopy[locale];
   const copy = work.copy[locale];
+  const title = work.title[locale];
   const film = work.artwork && work.filmDetails;
+  const isFiction = work.section === 'fiction';
+  const backSection = work.section === 'film-tv' ? 'film-tv' : 'games';
+  const opening = work.sample && work.opening?.[locale];
   const facts = work.artwork && (
     <ul className={styles.facts}>
       {work.facts[locale].map((fact) => (
@@ -38,19 +59,34 @@ const WorkPage = ({ locale, work }: { locale: Locale; work: Work }) => {
 
   return (
     <article className={film ? `${styles.page} ${styles.filmPage}` : styles.page}>
-      <div>
-        <Link className={styles.back} href={`${homeHref(locale)}#work`} prefetch={false}>
-          <span aria-hidden="true">←</span> {site.backToWork}
+      <div className={styles.navigation}>
+        <Link className={styles.back} href={`${homeHref(locale)}#${backSection}`} prefetch={false}>
+          <span aria-hidden="true">←</span>{' '}
+          {backSection === 'film-tv' ? site.backToFilm : site.backToGames}
         </Link>
+        {isFiction && (
+          <Link
+            className="action-link action-button"
+            href={`${homeHref(locale)}#film-tv`}
+            prefetch={false}
+          >
+            {site.exploreScreenCredits} <span aria-hidden="true">→</span>
+          </Link>
+        )}
       </div>
       <header className={styles.intro}>
-        <p className={styles.kind}>{copy.type}</p>
-        <h1 lang="en">{work.title}</h1>
-        <p className={styles.role}>{copy.role}</p>
+        {!opening && <p className={styles.kind}>{copy.type}</p>}
+        <h1 lang={title === work.title.en ? 'en' : locale}>{title}</h1>
+        {copy.role && <p className={styles.role}>{copy.role}</p>}
         {film && facts}
-        <p className={styles.description}>{copy.description}</p>
+        {copy.description && <p className={styles.description}>{copy.description}</p>}
         {work.action && (
-          <a href={work.action.href} className={`action-link ${styles.action}`}>
+          <a
+            className={`action-link ${styles.action}${work.action.newTab ? ' action-button' : ''}`}
+            href={work.action.href}
+            target={work.action.newTab ? '_blank' : undefined}
+            rel={work.action.newTab ? 'noopener noreferrer' : undefined}
+          >
             {work.action.label[locale]} <span aria-hidden="true">↗</span>
           </a>
         )}
@@ -58,8 +94,8 @@ const WorkPage = ({ locale, work }: { locale: Locale; work: Work }) => {
 
       {!film && artwork && (
         <figure className={styles.media}>
-          {artwork}
           <figcaption>{facts}</figcaption>
+          {artwork}
         </figure>
       )}
 
@@ -79,16 +115,33 @@ const WorkPage = ({ locale, work }: { locale: Locale; work: Work }) => {
                   ))}
                 </dl>
               </div>
-              <figure className={styles.filmFrame}>{artwork}</figure>
+              <FilmPreview
+                className={styles.galleryPreview}
+                title={title}
+                videoId={film.vimeoId}
+                startSeconds={film.previewStartSeconds}
+              >
+                <figure className={styles.filmFrame} data-preview-still>
+                  {artwork}
+                </figure>
+              </FilmPreview>
             </div>
             <div className={styles.filmRow}>
-              <figure className={styles.filmPoster}>
-                <ProjectImage
-                  {...film.poster}
-                  alt={film.poster.alt[locale]}
-                  sizes="(min-width: 64rem) 13.25rem, (min-width: 52rem) 22vw, clamp(8rem, 42vw, 13.25rem)"
-                />
-              </figure>
+              <FilmPreview
+                className={styles.galleryPreview}
+                title={title}
+                videoId={film.vimeoId}
+                startSeconds={film.posterPreviewStartSeconds}
+              >
+                <figure className={styles.filmPoster} data-preview-still>
+                  <ProjectImage
+                    {...film.poster}
+                    src={locale === 'bg' ? film.posterBg : film.poster.src}
+                    alt={film.poster.alt[locale]}
+                    sizes="(min-width: 64rem) 13.25rem, (min-width: 52rem) 22vw, clamp(8rem, 42vw, 13.25rem)"
+                  />
+                </figure>
+              </FilmPreview>
               <div className={styles.awardPanel}>
                 <p className={styles.filmLabel}>{film.award.label[locale]}</p>
                 <h3 className={styles.recognitionTitle}>{film.award.title[locale]}</h3>
@@ -97,7 +150,7 @@ const WorkPage = ({ locale, work }: { locale: Locale; work: Work }) => {
             <div className={styles.filmRow}>
               <div className={styles.screeningsPanel}>
                 <p className={styles.filmLabel}>{film.screening.label[locale]}</p>
-                <h3 className={styles.recognitionTitle} lang="fr">
+                <h3 className={styles.recognitionTitle} lang={locale === 'en' ? 'fr' : undefined}>
                   {film.screening.title[locale]}
                 </h3>
                 <p className={styles.recognitionContext}>{film.screening.context[locale]}</p>
@@ -111,14 +164,24 @@ const WorkPage = ({ locale, work }: { locale: Locale; work: Work }) => {
                   ))}
                 </ul>
               </div>
-              <figure className={`${styles.filmFrame} ${styles.screeningFrame}`}>
-                <ProjectImage
-                  {...film.screeningStill}
-                  className={styles.filmStill}
-                  alt={film.screeningStill.alt[locale]}
-                  sizes={filmStillSizes}
-                />
-              </figure>
+              <FilmPreview
+                className={styles.galleryPreview}
+                title={title}
+                videoId={film.vimeoId}
+                startSeconds={film.screeningPreviewStartSeconds}
+              >
+                <figure
+                  className={`${styles.filmFrame} ${styles.screeningFrame}`}
+                  data-preview-still
+                >
+                  <ProjectImage
+                    {...film.screeningStill}
+                    className={styles.filmStill}
+                    alt={film.screeningStill.alt[locale]}
+                    sizes={filmStillSizes}
+                  />
+                </figure>
+              </FilmPreview>
             </div>
           </div>
         </section>
@@ -126,9 +189,12 @@ const WorkPage = ({ locale, work }: { locale: Locale; work: Work }) => {
 
       {work.sample && (
         <div className={styles.reading}>
-          <p className={styles.sampleLabel}>{site.originalLanguage}</p>
-          <div className={styles.sample} lang="en">
-            {work.sample.map(({ kind, runs }, index) =>
+          {isFiction && <p className={styles.sampleLabel}>{site.excerpt}</p>}
+          {opening && (
+            <p className={`${styles.sample} ${styles.opening}`}>{opening.map(renderRun)}</p>
+          )}
+          <div className={styles.sample} lang={locale}>
+            {work.sample[locale].map(({ kind, runs }, index) =>
               kind === 'heading' ? (
                 <h2 key={index}>{runs.map(renderRun)}</h2>
               ) : (

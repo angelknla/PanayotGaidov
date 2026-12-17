@@ -1,15 +1,25 @@
-export type SampleRun = { text: string; style?: 'em' | 'sup' };
+import type { Localized } from './locales';
+import { fictionExcerptBg, missionPitchBg } from './writing.bg';
+
+export type SampleRun = { text: string; style?: 'em' | 'sup'; lang?: 'en' };
 export type SampleBlock = { kind: 'paragraph' | 'heading'; runs: readonly SampleRun[] };
 
-export const missionPitch: readonly SampleBlock[] = [
-  {
-    kind: 'paragraph',
-    runs: [
-      { text: 'Mission pitch for ' },
-      { text: 'Ratchet & Clank: Rift Apart', style: 'em' },
-      { text: ' (2021) by Insomniac Games.' },
-    ],
-  },
+const ratchetAndClank = { text: 'Ratchet & Clank: Rift Apart', style: 'em' } as const;
+
+export const missionOpening: Localized<readonly SampleRun[]> = {
+  en: [
+    { text: 'Mission pitch for ' },
+    ratchetAndClank,
+    { text: ' (2021) in the brand voice of Insomniac Games.' },
+  ],
+  bg: [
+    { text: 'Предложение за мисия в ' },
+    { text: 'Рачет и Кланк: Разлом между измеренията', style: 'em' },
+    { text: ' (2021) в характерния стил на „Инсомниак Геймс“.' },
+  ],
+};
+
+const missionPitchEn: readonly SampleBlock[] = [
   {
     kind: 'paragraph',
     runs: [
@@ -86,7 +96,7 @@ export const missionPitch: readonly SampleBlock[] = [
   },
 ];
 
-export const fictionExcerpt: readonly SampleBlock[] = [
+const fictionExcerptEn: readonly SampleBlock[] = [
   { kind: 'heading', runs: [{ text: 'The Myth of Earth' }] },
   {
     kind: 'paragraph',
@@ -556,3 +566,13 @@ export const fictionExcerpt: readonly SampleBlock[] = [
     ],
   },
 ];
+
+export const missionPitch: Localized<readonly SampleBlock[]> = {
+  en: missionPitchEn,
+  bg: missionPitchBg,
+};
+
+export const fictionExcerpt: Localized<readonly SampleBlock[]> = {
+  en: fictionExcerptEn,
+  bg: fictionExcerptBg,
+};

@@ -1,9 +1,11 @@
+import FilmPreview from '@components/FilmPreview/FilmPreview';
 import PortraitHero from '@components/PortraitHero/PortraitHero';
 import ProjectImage from '@components/ProjectImage/ProjectImage';
+import SectionHash from '@components/SectionHash/SectionHash';
 import { type Locale, workHref } from '@data/locales';
 import { portraits } from '@data/portraits';
-import { screenCredits, siteCopy } from '@data/site';
-import { featuredWork, otherWorks, type Work } from '@data/works';
+import { cvFiles, pdfDetails, screenCredits, siteCopy } from '@data/site';
+import { featuredWork, type Work, works } from '@data/works';
 import Link from 'next/link';
 import styles from './HomePage.module.css';
 
@@ -11,42 +13,43 @@ const projectImageSizes =
   '(min-width: 82rem) 37rem, (min-width: 52rem) 46vw, min(92vw, 100vw - 2.5rem)';
 const featureImageSizes = '(min-width: 82rem) 75rem, min(92vw, 100vw - 2.5rem)';
 
+const gameWorks = works.filter(({ section }) => section === 'games');
+const fictionWorks = works.filter(({ section }) => section === 'fiction');
+
 const HomePage = ({ locale }: { locale: Locale }) => {
   const copy = siteCopy[locale];
 
   const renderProject = (work: Work) => {
     const text = work.copy[locale];
-    const featured = work === featuredWork;
-    const href = workHref(locale, work.slug);
+    const title = work.title[locale];
+    const featured = work.section === 'film-tv';
     const titleId = `title-${work.slug}`;
-    const Title = featured ? 'h3' : 'h4';
-    const actionClass = `action-link ${styles.projectAction}`;
-    const tiles = (
-      <>
+
+    const card = (
+      <Link
+        aria-labelledby={titleId}
+        className={`${featured ? styles.featuredFilm : styles.projectRow} ${styles.projectLink}`}
+        href={workHref(locale, work.slug)}
+        prefetch={false}
+      >
         <div className={styles.projectCopy}>
           <p className={styles.kind}>{text.type}</p>
-          <Title id={titleId} lang="en">
-            {work.title}
-          </Title>
-          {featured && (
+          <h3 id={titleId} lang={title === work.title.en ? 'en' : locale}>
+            {title}
+          </h3>
+          {featured && work.facts && (
             <div className={styles.credit}>
               <p>{text.role}</p>
-              <p>{featuredWork.facts[locale].join(' · ')}</p>
+              <p>{work.facts[locale].join(' · ')}</p>
             </div>
           )}
           <p className={styles.summary}>{text.summary}</p>
-          {featured ? (
-            <Link className={actionClass} href={href} prefetch={false}>
-              {copy.featuredAction} <span aria-hidden="true">→</span>
-            </Link>
-          ) : (
-            <span className={actionClass} aria-hidden="true">
-              {copy.openWork} <span>→</span>
-            </span>
-          )}
+          <span className={`action-link ${styles.projectAction}`} aria-hidden="true">
+            {featured ? copy.featuredAction : copy.openWork} <span>→</span>
+          </span>
         </div>
         {work.artwork ? (
-          <figure className={styles.projectFrame}>
+          <figure className={styles.projectFrame} data-preview-still={featured || undefined}>
             <ProjectImage
               {...work.artwork}
               className={styles.projectImage}
@@ -55,75 +58,106 @@ const HomePage = ({ locale }: { locale: Locale }) => {
             />
           </figure>
         ) : (
-          <blockquote className={styles.projectExcerpt} lang="en">
-            <p>“{work.preview}”</p>
+          <blockquote className={styles.projectExcerpt}>
+            <p>{locale === 'bg' ? `„${work.preview.bg}“` : `“${work.preview.en}”`}</p>
           </blockquote>
         )}
-      </>
-    );
-
-    return featured ? (
-      <article className={styles.featuredFilm}>{tiles}</article>
-    ) : (
-      <Link
-        aria-labelledby={titleId}
-        className={`${styles.projectRow} ${styles.projectLink}`}
-        href={href}
-        prefetch={false}
-      >
-        {tiles}
       </Link>
     );
+
+    if (work.artwork && work.filmDetails) {
+      return (
+        <FilmPreview
+          className={styles.featurePreview}
+          title={title}
+          videoId={work.filmDetails.vimeoId}
+          startSeconds={work.filmDetails.previewStartSeconds}
+        >
+          {card}
+        </FilmPreview>
+      );
+    }
+
+    return card;
   };
 
   return (
     <>
+      <SectionHash locale={locale} />
       <PortraitHero locale={locale} />
       <div className={styles.page}>
-        <section
-          className={styles.credits}
-          id="screen-credits"
-          aria-labelledby="screen-credits-title"
-        >
-          <h2 id="screen-credits-title">{copy.screenCredits}</h2>
+        <section className={styles.work} id="work" aria-labelledby="games">
+          <h2 id="games">{copy.navigation.games}</h2>
+          <ul className={styles.projectGallery}>
+            {gameWorks.map((work) => (
+              <li key={work.slug}>{renderProject(work)}</li>
+            ))}
+          </ul>
+          <div className={styles.sectionActions}>
+            <a className="action-link action-button" href="#fiction">
+              {copy.exploreFiction} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+
+        <section className={styles.work} aria-labelledby="fiction">
+          <h2 id="fiction">{copy.navigation.fiction}</h2>
+          <ul className={styles.projectGallery}>
+            {fictionWorks.map((work) => (
+              <li key={work.slug}>{renderProject(work)}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.work} id="screen-credits" aria-labelledby="film-tv">
+          <h2 id="film-tv">{copy.navigation['film-tv']}</h2>
+          {renderProject(featuredWork)}
           <ul className={styles.creditList}>
             {screenCredits.map((credit) => (
-              <li key={credit.title}>
-                <h3 className={styles.creditTitle} lang="en">
-                  {credit.title}
-                </h3>
+              <li key={credit.title.en}>
+                <h3 className={styles.creditTitle}>{credit.title[locale]}</h3>
                 <p className={styles.credit}>{credit.credit[locale]}</p>
                 <p className={styles.summary}>{credit.description[locale]}</p>
               </li>
             ))}
           </ul>
+          <div className={styles.sectionActions}>
+            <a className="action-link" href={cvFiles.producer} download>
+              {copy.producerCv} <span aria-hidden="true">↓</span>
+            </a>
+            <a className="action-link action-button" href="#games">
+              {copy.exploreGames} <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </section>
 
-        <section className={styles.work} id="work" aria-labelledby="work-title">
-          <h2 id="work-title">{copy.workTitle}</h2>
-          {renderProject(featuredWork)}
-          <section className={styles.moreWork} aria-labelledby="other-work">
-            <h3 id="other-work" className={styles.workCategory}>
-              {copy.moreWork}
-            </h3>
-            <ul className={styles.projectGallery}>
-              {otherWorks.map((work) => (
-                <li key={work.slug}>{renderProject(work)}</li>
+        <section id="about" className={styles.about} aria-labelledby="cv">
+          <div className={styles.aboutCopy}>
+            <h2 id="cv">{copy.navigation.cv}</h2>
+            <p>{copy.about}</p>
+            <ul className={styles.downloads}>
+              {(
+                [
+                  ['writer', copy.writerCv],
+                  ['producer', copy.producerCv],
+                ] as const
+              ).map(([kind, label]) => (
+                <li key={kind}>
+                  <a className="action-link" href={cvFiles[kind]} download>
+                    {label} <span aria-hidden="true">↓</span>
+                  </a>
+                  <small>{pdfDetails[locale][kind]}</small>
+                </li>
               ))}
             </ul>
-          </section>
-        </section>
-
-        <section id="about" className={styles.about} aria-labelledby="about-title">
-          <div className={styles.aboutCopy}>
-            <h2 id="about-title">{copy.navigation.about}</h2>
-            <p>{copy.about}</p>
             <h3 className={styles.educationHeading}>{copy.educationTitle}</h3>
             <ul className={styles.education}>
-              {copy.education.map(({ course, institution }) => (
+              {copy.education.map(({ course, institution, institutionLang }) => (
                 <li key={institution}>
                   <span>{course}</span>
-                  <span className={styles.credit}>{institution}</span>
+                  <span className={styles.credit} lang={institutionLang}>
+                    {institution}
+                  </span>
                 </li>
               ))}
             </ul>

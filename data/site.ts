@@ -1,31 +1,37 @@
-import type { Localized } from './locales';
+import type { Locale, Localized } from './locales';
 
-export const navSections = ['work', 'about', 'contact'] as const;
+const portfolioSections = ['games', 'fiction', 'film-tv'] as const;
+export type PortfolioSection = (typeof portfolioSections)[number];
+export const navSections = [...portfolioSections, 'contact', 'cv'] as const;
+
+type IntroPart = string | { text: string; section: PortfolioSection };
 
 type SiteCopy = {
   name: string;
   role: string;
   description: string;
-  introduction: string;
+  introduction: readonly IntroPart[];
   navigation: Record<(typeof navSections)[number], string>;
   menu: string;
   language: string;
-  cv: string;
   writerCv: string;
-  fullCv: string;
+  producerCv: string;
   contactLine: string;
+  emailLabel: string;
+  linkedInLabel: string;
   skip: string;
-  viewScreenCredits: string;
-  workTitle: string;
+  explorePortfolio: string;
+  exploreFiction: string;
+  exploreScreenCredits: string;
+  exploreGames: string;
   featuredAction: string;
-  screenCredits: string;
-  moreWork: string;
   openWork: string;
-  backToWork: string;
-  originalLanguage: string;
+  backToGames: string;
+  backToFilm: string;
+  excerpt: string;
   about: string;
   educationTitle: string;
-  education: readonly { course: string; institution: string }[];
+  education: readonly { course: string; institution: string; institutionLang?: Locale }[];
   notFoundTitle: string;
   notFoundMessage: string;
   goHome: string;
@@ -34,27 +40,42 @@ type SiteCopy = {
 export const siteCopy: Localized<SiteCopy> = {
   en: {
     name: 'Panayot Gaidov',
-    role: 'Screenwriter, writer & narrative designer',
+    role: 'Writer & Narrative Designer | Screenwriter',
     description:
-      'Panayot Gaidov writes character-driven stories for film, television, games and literary fiction.',
-    introduction:
-      'I write character-driven stories for film, television, games and literary fiction.',
-    navigation: { work: 'Work', about: 'About', contact: 'Contact' },
+      'Panayot Gaidov writes character-driven stories for games, fiction, and film & television.',
+    introduction: [
+      'I write character-driven stories for ',
+      { text: 'games', section: 'games' },
+      ', ',
+      { text: 'fiction', section: 'fiction' },
+      ', and ',
+      { text: 'film & television', section: 'film-tv' },
+      '.',
+    ],
+    navigation: {
+      games: 'Games',
+      fiction: 'Fiction',
+      'film-tv': 'Film & TV',
+      contact: 'Contact',
+      cv: 'CV',
+    },
     menu: 'Menu',
     language: 'Language',
-    cv: 'Download CV',
     writerCv: 'Writer CV',
-    fullCv: 'Full CV',
+    producerCv: 'Creative Producer CV',
     contactLine: 'For writing work and creative collaborations, get in touch by email or LinkedIn.',
+    emailLabel: 'p.gaidov@gmail.com',
+    linkedInLabel: 'LinkedIn',
     skip: 'Skip to content',
-    viewScreenCredits: 'Explore screen credits',
-    workTitle: 'Selected work',
+    explorePortfolio: 'Explore portfolio',
+    exploreFiction: 'Explore fiction',
+    exploreScreenCredits: 'Explore screen credits',
+    exploreGames: 'Explore Games',
     featuredAction: 'Explore the film',
-    screenCredits: 'Screen credits',
-    moreWork: 'Games & fiction',
     openWork: 'View project',
-    backToWork: 'Back to selected work',
-    originalLanguage: 'Original English text',
+    backToGames: 'Back to Games',
+    backToFilm: 'Back to Film & TV',
+    excerpt: 'Excerpt',
     about:
       'I develop projects from concept and research through writing and production. My work includes a documentary for Bulgarian National Television, a primetime writers’ room and an independent dance film that toured international festivals. I also write literary fiction and design branching narratives.',
     educationTitle: 'Education & training',
@@ -69,38 +90,58 @@ export const siteCopy: Localized<SiteCopy> = {
   },
   bg: {
     name: 'Панайот Гайдов',
-    role: 'Сценарист, писател и наративен дизайнер',
+    role: 'Писател и наративен дизайнер | Сценарист',
     description:
-      'Панайот Гайдов пише истории за киното, телевизията, игрите и художествената литература.',
-    introduction:
-      'Пиша истории за киното, телевизията, игрите и художествената литература, в които героите са на преден план.',
-    navigation: { work: 'Проекти', about: 'За мен', contact: 'Контакт' },
+      'Панайот Гайдов пише истории за игри, художествена литература, кино и телевизия, в които героите са на преден план.',
+    introduction: [
+      'Героите са в центъра на историите, които пиша за ',
+      { text: 'игри', section: 'games' },
+      ', ',
+      { text: 'художествена литература', section: 'fiction' },
+      ', ',
+      { text: 'кино и телевизия', section: 'film-tv' },
+      '.',
+    ],
+    navigation: {
+      games: 'Игри',
+      fiction: 'Литература',
+      'film-tv': 'Кино и телевизия',
+      contact: 'Контакт',
+      cv: 'Автобиография',
+    },
     menu: 'Меню',
     language: 'Език',
-    cv: 'Изтегли автобиография',
-    writerCv: 'Творческа автобиография',
-    fullCv: 'Пълна автобиография',
+    writerCv: 'Автобиография на писател',
+    producerCv: 'Автобиография на творчески продуцент',
     contactLine:
-      'За сценарна работа и творчески проекти можете да ми пишете по имейл или в LinkedIn.',
+      'За сценарна работа и творчески проекти можете да ми пишете по имейл или в Линкдин.',
+    emailLabel: 'Пиши ми по имейл',
+    linkedInLabel: 'Профил в Линкдин',
     skip: 'Към основното съдържание',
-    viewScreenCredits: 'Към киното и телевизията',
-    workTitle: 'Избрани проекти',
+    explorePortfolio: 'Разгледай портфолиото',
+    exploreFiction: 'Към литературата',
+    exploreScreenCredits: 'Към киното и телевизията',
+    exploreGames: 'Към игрите',
     featuredAction: 'Повече за филма',
-    screenCredits: 'Кино и телевизия',
-    moreWork: 'Игри и литература',
     openWork: 'Към проекта',
-    backToWork: 'Към избраните проекти',
-    originalLanguage: 'Оригинален текст на английски',
+    backToGames: 'Обратно към игрите',
+    backToFilm: 'Обратно към киното и телевизията',
+    excerpt: 'Откъс',
     about:
       'Разработвам проекти от идеята и проучването до писането и продукцията. Сред тях са документален филм за БНТ, работата ми в сценарен екип на сериал за праймтайма и независим танцов филм, показван на международни фестивали. Пиша и художествена проза и създавам истории с разклонен сюжет.',
     educationTitle: 'Образование и курсове',
     education: [
-      { course: 'Курс по писане за видеоигри', institution: 'ELVTR' },
+      { course: 'Курс по писане за видеоигри', institution: 'Ел Ви Ти Ар' },
       {
         course: 'Магистратура по творческо писане',
         institution: 'Royal Holloway, University of London',
+        institutionLang: 'en',
       },
-      { course: 'Бакалавър по английска литература', institution: 'McGill University' },
+      {
+        course: 'Бакалавър по английска литература',
+        institution: 'McGill University',
+        institutionLang: 'en',
+      },
     ],
     notFoundTitle: 'Страницата не е намерена',
     notFoundMessage: 'Страницата може да е преместена или връзката да е остаряла.',
@@ -115,35 +156,42 @@ export const contact = {
 
 export const cvFiles = {
   writer: '/cv/Panayot-Gaidov-Writer-CV.pdf',
-  full: '/cv/Panayot-Gaidov-CV.pdf',
+  producer: '/cv/Panayot-Gaidov-CV.pdf',
 };
 
-export const pdfDetails: Localized<{ writer: string; full: string }> = {
-  en: { writer: 'English PDF · 1 page', full: 'English PDF · 2 pages' },
-  bg: { writer: 'PDF на английски · 1 страница', full: 'PDF на английски · 2 страници' },
+export const pdfDetails: Localized<Record<keyof typeof cvFiles, string>> = {
+  en: { writer: 'English PDF · 1 page', producer: 'English PDF · 2 pages' },
+  bg: {
+    writer: 'Документ на английски · 1 страница',
+    producer: 'Документ на английски · 2 страници',
+  },
 };
 
 export const screenCredits = [
   {
-    title: 'The Comforting Hero',
+    title: { en: 'The Comforting Hero', bg: 'Героят утешител' },
     credit: {
       en: 'Writer & director · Bulgarian National Television',
       bg: 'Сценарист и режисьор · Българска национална телевизия',
     },
     description: {
-      en: 'I conceived and pitched this 54-minute documentary, then led archival research, casting, interviews, editing and post-production. I coordinated an eight-person team and 20 participants, recorded the Bulgarian narration and appeared on screen. I also helped develop the premiere campaign.',
-      bg: 'Разработих и представих идеята за този 54-минутен документален филм, след което ръководих архивното проучване, подбора на участници, интервютата, монтажа и постпродукцията. Координирах екип от осем души и 20 участници, записах българския задкадров текст и се появих в кадър. Участвах и в подготовката на кампанията за премиерата.',
+      en: 'Pitched, wrote and directed this 54-minute documentary on the enduring legend of a Bulgarian rebel, also leading archival research, casting, interviews, editing and post-production.',
+      bg: 'Представих идеята, написах сценария и режисирах този 54-минутен документален филм за легендата за български бунтовник, която се пази и до днес. Ръководих и архивното проучване, подбора на участници, интервютата, монтажа и постпродукцията.',
     },
   },
   {
-    title: 'Airport',
+    title: { en: 'Airport', bg: 'Летище' },
     credit: {
       en: 'Screenwriter · Falconwing Studio / BNT',
-      bg: 'Сценарист · Falconwing Studio / БНТ',
+      bg: 'Сценарист · Студио „Фолкънуинг“ / БНТ',
     },
     description: {
-      en: 'I worked in the first-season writers’ room for this forthcoming 12-part BNT dramedy, developing characters and storylines and revising scripts. In three weeks, I helped prepare three scripts, character profiles and the series bible for production approval. I co-wrote the final scripts for episodes 9 and 12.',
-      bg: 'Работих в сценарния екип на първия сезон на предстоящия комедийно-драматичен сериал на БНТ от 12 епизода. Разработвах герои и сюжетни линии и редактирах сценарии. В рамките на три седмици помогнах да подготвим три сценария, профили на героите и библията на сериала за одобрение на продукцията. Съавтор съм на финалните сценарии за епизоди 9 и 12.',
+      en: 'Worked in the first season writers’ room for the 12-part dramedy, developing characters and storylines and revising scripts. Co-wrote the scripts for episodes 9 and 12.',
+      bg: 'Работих в сценарния екип на първия сезон на 12-серийния комедийно-драматичен сериал. Разработвах герои и сюжетни линии и редактирах сценарии. Съавтор съм на сценариите за епизоди 9 и 12.',
     },
   },
-] satisfies readonly { title: string; credit: Localized<string>; description: Localized<string> }[];
+] satisfies readonly {
+  title: Localized<string>;
+  credit: Localized<string>;
+  description: Localized<string>;
+}[];

@@ -9,7 +9,7 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: clamp(1.25rem, 3vw, 2.7rem);
+  gap: clamp(0.85rem, 2.5vw, 2.7rem);
 }
 
 .sectionLinks a {
@@ -19,6 +19,7 @@
   color: var(--header-link, var(--text));
   font-weight: 550;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .sectionLinks a:hover {
@@ -32,39 +33,6 @@
   gap: 0.5rem;
 }
 
-.chevron {
-  width: 0.32rem;
-  height: 0.32rem;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  transform: translateY(-0.12rem) rotate(45deg);
-  opacity: 0.65;
-}
-
-.downloads {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.downloads a {
-  display: grid;
-  padding: 0.48rem 0.72rem;
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: 0.2rem;
-}
-
-.downloads a:hover {
-  background-color: var(--surface);
-}
-
-.downloads small {
-  color: var(--muted);
-  font-weight: 400;
-}
-
 .mobileTrigger {
   display: none;
 }
@@ -74,7 +42,7 @@
   outline-color: var(--header-focus, var(--accent));
 }
 
-@media (max-width: 47.99rem) {
+@media (max-width: 53.99rem) {
   .mobileTrigger {
     display: inline-flex;
     align-items: center;

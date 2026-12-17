@@ -5,7 +5,7 @@ import { siteCopy } from '@data/site';
 import type { ReactNode } from 'react';
 
 const SiteLayout = ({ children, locale }: { children: ReactNode; locale: Locale }) => (
-  <html lang={locale}>
+  <html lang={locale} data-scroll-behavior="smooth">
     <body>
       <a className="skipLink" href="#main">
         {siteCopy[locale].skip}

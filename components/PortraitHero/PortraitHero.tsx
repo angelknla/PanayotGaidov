@@ -33,9 +33,19 @@ const PortraitHero = ({ locale }: { locale: Locale }) => {
         <h1 className={styles.title} id="name">
           {givenName} <span>{surname}</span>
         </h1>
-        <p className={styles.introduction}>{copy.introduction}</p>
-        <a className={styles.workLink} href="#screen-credits">
-          {copy.viewScreenCredits} <span aria-hidden="true">↓</span>
+        <p className={styles.introduction}>
+          {copy.introduction.map((part) =>
+            typeof part === 'string' ? (
+              part
+            ) : (
+              <a key={part.section} href={`#${part.section}`}>
+                {part.text}
+              </a>
+            )
+          )}
+        </p>
+        <a className={styles.workLink} href="#games">
+          {copy.explorePortfolio} <span aria-hidden="true">↓</span>
         </a>
       </div>
     </section>

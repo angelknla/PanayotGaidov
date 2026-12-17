@@ -19,7 +19,7 @@ export const generateMetadata = async (props: WorkParams): Promise<Metadata> => 
   if (!isLocale(locale) || !work) {
     return { title: siteCopy[isLocale(locale) ? locale : defaultLocale].notFoundTitle };
   }
-  return { title: work.title, description: work.copy[locale].summary };
+  return { title: work.title[locale], description: work.copy[locale].summary };
 };
 
 const WorkRoute = async (props: WorkParams) => {

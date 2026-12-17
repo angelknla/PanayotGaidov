@@ -10,6 +10,9 @@
   --accent: #47433f;
   --accent-hover: #302e2c;
   --white: #fff9f0;
+  --project-hover-scale: 1.025;
+  --project-hover-shadow: 0 0.9rem 2rem #251f1b35;
+  --project-hover-transition: 200ms ease;
   --font-heading: "PT Serif", Georgia, serif;
   --font-body: "Source Sans 3 Variable", "Segoe UI", sans-serif;
   --heading-display: clamp(2.5rem, 1.5rem + 4.65vw, 6.15rem);
@@ -28,6 +31,12 @@
 
 html {
   scroll-padding-top: calc(var(--header-height) + 1.5rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -100,6 +109,19 @@ a:hover {
 
 .action-link:hover {
   color: var(--accent-hover);
+}
+
+.action-button {
+  padding-inline: 0.9rem;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--white);
+}
+
+.action-button:is(:hover, :focus-visible) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: var(--white);
 }
 
 button {

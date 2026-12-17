@@ -9,14 +9,14 @@ Next.js 16 · React 19 · TypeScript · CSS Modules · Vitest · Biome
 ## What it includes
 
 - English and Bulgarian pages with a language switcher that keeps visitors on the same project.
-- Screen credits and a selected work gallery with film stills, game artwork, and writing excerpts.
+- Games, Fiction, and Film & TV sections with film stills, game artwork, and writing excerpts.
 - Project pages for an independent screendance film, a playable narrative prototype, and writing samples.
-- Downloadable writer and full CVs, with email and LinkedIn links in the shared footer.
+- A bio with downloadable Writer and Creative Producer CVs, plus email and LinkedIn links in the shared footer.
 
 ## Engineering decisions
 
 - **Prerendered pages.** Next.js generates the localized homepages and project routes at build time. [App Router pages](app)
-- **Content separated from presentation.** Typed data modules hold translations and project details. Writing samples stay in their original English in both languages. [Content modules](data)
+- **Content separated from presentation.** Typed data modules hold localized project details and writing samples. [Content modules](data)
 - **Responsive images.** Next.js serves WebP artwork at responsive sizes. The lead portrait is preloaded, and gallery images load as visitors approach them. [ProjectImage](components/ProjectImage/ProjectImage.tsx)
 - **Shared branding.** The header, footer, and browser icon use the same PG monogram. [BrandMark](components/BrandMark/BrandMark.tsx)
 

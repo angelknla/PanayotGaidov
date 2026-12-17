@@ -11,10 +11,8 @@ it('closes the mobile menu with Escape and restores focus to its toggle', async 
     <HeaderNavigation
       locale="en"
       menuLabel="Menu"
-      cvLabel="Download CV"
       languageLabel="Language"
-      links={[{ href: '/en#work', label: 'Work' }]}
-      downloads={[]}
+      links={[{ href: '/en#games', label: 'Games' }]}
     />
   );
   const toggle = screen.getByRole('button', { name: 'Menu' });
@@ -22,7 +20,7 @@ it('closes the mobile menu with Escape and restores focus to its toggle', async 
   await user.click(toggle);
   expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await user.tab();
-  expect(screen.getByRole('link', { name: 'Work' })).toHaveFocus();
+  expect(screen.getByRole('link', { name: 'Games' })).toHaveFocus();
 
   await user.keyboard('{Escape}');
   expect(toggle).toHaveAttribute('aria-expanded', 'false');

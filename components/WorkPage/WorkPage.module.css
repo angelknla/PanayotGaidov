@@ -1,4 +1,4 @@
-@import "@fontsource/pt-serif/latin-400-italic.css";
+@import "@fontsource/pt-serif/400-italic.css";
 
 .page {
   max-width: calc(64rem + var(--gutter) * 2);
@@ -6,11 +6,20 @@
   padding: clamp(2.4rem, 5.5vw, 4.8rem) var(--gutter) clamp(4rem, 8vw, 7rem);
 }
 
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
 .back {
   display: inline-flex;
+  min-height: 2.75rem;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: clamp(1.5rem, 4vw, 3rem);
   font-weight: 600;
   text-decoration-thickness: 1px;
 }
@@ -56,6 +65,10 @@
   margin: clamp(2rem, 5vw, 3.5rem) 0 0;
 }
 
+.media figcaption {
+  margin-bottom: 0.65rem;
+}
+
 .media img {
   width: 100%;
   height: auto;
@@ -79,7 +92,7 @@
   padding-top: clamp(1.9rem, 4vw, 3.8rem);
 }
 
-.filmPage .back {
+.filmPage .navigation {
   margin-bottom: clamp(1.15rem, 2.45vw, 2rem);
 }
 
@@ -123,8 +136,18 @@
 
 .filmFrame::before {
   display: block;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--film-still-ratio);
   content: "";
+}
+
+.filmGallery {
+  --film-still-ratio: 16 / 9;
+}
+
+.galleryPreview {
+  --film-preview-bottom: 0;
+  --film-preview-ratio: auto;
+  display: grid;
 }
 
 .filmStill {
@@ -242,8 +265,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .filmFrame::before {
-    aspect-ratio: 4 / 3;
+  .filmGallery {
+    --film-still-ratio: 4 / 3;
   }
 }
 
@@ -255,6 +278,10 @@
 
 .sample {
   font: 400 clamp(1.035rem, 1.45vw, 1.175rem) / 1.78 var(--font-heading);
+}
+
+.opening {
+  margin-bottom: 0.95em;
 }
 
 .sample h2 {

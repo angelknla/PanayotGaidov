@@ -4,9 +4,9 @@ export type Localized<T> = Record<Locale, T>;
 
 export const defaultLocale: Locale = 'en';
 
-export const languageNames: Localized<string> = {
-  en: 'English',
-  bg: 'Български',
+export const languageNames: Localized<Localized<string>> = {
+  en: { en: 'English', bg: 'Български' },
+  bg: { en: 'Английски', bg: 'Български' },
 };
 
 export const isLocale = (value: unknown): value is Locale => value === 'en' || value === 'bg';

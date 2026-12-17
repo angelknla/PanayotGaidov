@@ -40,7 +40,7 @@
   outline-color: var(--header-focus, var(--accent));
 }
 
-@media (max-width: 47.99rem) {
+@media (max-width: 53.99rem) {
   .inner {
     grid-template-columns: 1fr auto;
     column-gap: 0.75rem;

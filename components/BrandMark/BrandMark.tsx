@@ -1,6 +1,8 @@
+import type { Locale } from '@data/locales';
+
 export const brandBackground = '#302e2c';
 
-const BrandMark = ({ size = 34 }: { size?: number }) => (
+const BrandMark = ({ size = 34, locale = 'en' }: { size?: number; locale?: Locale }) => (
   <span
     aria-hidden="true"
     style={{
@@ -19,7 +21,7 @@ const BrandMark = ({ size = 34 }: { size?: number }) => (
       letterSpacing: '-0.09em',
     }}
   >
-    PG
+    {locale === 'bg' ? 'ПГ' : 'PG'}
   </span>
 );
 
