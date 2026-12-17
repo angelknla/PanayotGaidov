@@ -15,7 +15,7 @@
   --project-hover-transition: 200ms ease;
   --font-heading: "PT Serif", Georgia, serif;
   --font-body: "Source Sans 3 Variable", "Segoe UI", sans-serif;
-  --heading-display: clamp(2.5rem, 1.5rem + 4.65vw, 6.15rem);
+  --heading-display: clamp(2.4rem, 5.5vw, 5.8rem);
   --heading-page: clamp(2.25rem, 1.55rem + 3vw, 3.7rem);
   --heading-section: clamp(1.75rem, 1.45rem + 1vw, 2.25rem);
   --heading-item: clamp(1.375rem, 1.1rem + 1.04vw, 1.9375rem);

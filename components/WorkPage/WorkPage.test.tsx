@@ -4,6 +4,37 @@ import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import WorkPage from './WorkPage';
 
+it.each([
+  ['en', 'Next project', 'Other screen credits'],
+  ['bg', 'Следващ проект', 'Други екранни проекти'],
+] as const)('links through the projects and on to the screen credits for %s', (locale, label, credits) => {
+  const sequence = [
+    'the-making-of-a-voyvoda',
+    'the-great-nefarious-revision',
+    'some-of-these-myths-are-true',
+    'you-have-your-mothers-eyes',
+  ] as const;
+
+  for (const [index, nextSlug] of sequence.slice(1).entries()) {
+    const work = findWork(sequence[index]);
+    const next = findWork(nextSlug);
+    if (!work || !next) throw new Error('Missing portfolio project');
+
+    const { unmount } = render(<WorkPage locale={locale} work={work} />);
+    expect(screen.getByRole('link', { name: `${label} ${next.title[locale]}` })).toHaveAttribute(
+      'href',
+      `/${locale}/work/${nextSlug}`
+    );
+    unmount();
+  }
+
+  render(<WorkPage locale={locale} work={featuredWork} />);
+  expect(screen.getByRole('link', { name: credits })).toHaveAttribute(
+    'href',
+    `/${locale}#other-screen-credits`
+  );
+});
+
 it('presents the film synopsis, localized cast credits and screening links', () => {
   render(<WorkPage locale="bg" work={featuredWork} />);
 
@@ -69,10 +100,6 @@ it('shows both chapters and the entire fiction excerpt in Bulgarian', () => {
   expect(screen.getByRole('link', { name: 'Обратно към игрите' })).toHaveAttribute(
     'href',
     '/bg#games'
-  );
-  expect(screen.getByRole('link', { name: 'Към киното и телевизията' })).toHaveAttribute(
-    'href',
-    '/bg#film-tv'
   );
   const firstHeading = screen.getByRole('heading', { name: 'Митът за Земята' });
   const sample = firstHeading.closest('[lang]');

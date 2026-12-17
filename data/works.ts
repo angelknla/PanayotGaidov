@@ -194,7 +194,6 @@ export const featuredWork: IllustratedWork = {
 };
 
 export const works: readonly Work[] = [
-  featuredWork,
   {
     slug: 'the-making-of-a-voyvoda',
     title: { en: 'The Making of a Voyvoda', bg: 'Раждането на войвода' },
@@ -283,6 +282,13 @@ export const works: readonly Work[] = [
       bg: fictionPreviewBg,
     },
   },
+  featuredWork,
 ];
 
 export const findWork = (slug: string) => works.find((work) => work.slug === slug);
+
+export const findNextWork = (slug: string) => {
+  const index = works.findIndex((work) => work.slug === slug);
+  if (index === -1) return;
+  return works.at(index + 1);
+};

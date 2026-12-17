@@ -33,9 +33,18 @@ it('orders the localized galleries, keeps project images clickable and combines 
   const film = within(screen.getByRole('region', { name: 'Кино и телевизия' }));
   expect(film.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
     'Имаш очите на майка си',
-    'Героят утешител',
-    'Летище',
+    'Други екранни проекти',
   ]);
+  const credits = within(film.getByRole('region', { name: 'Други екранни проекти' }));
+  expect(credits.getByRole('heading', { name: 'Други екранни проекти' })).toHaveAttribute(
+    'id',
+    'other-screen-credits'
+  );
+  expect(
+    credits
+      .getAllByRole('listitem')
+      .map((card) => within(card).getByRole('heading', { level: 4 }).textContent)
+  ).toEqual(['Героят утешител', 'Летище']);
   const featured = film.getByRole('link', { name: 'Имаш очите на майка си' });
   expect(featured).toHaveAttribute('href', '/bg/work/you-have-your-mothers-eyes');
   expect(within(featured).getByRole('img')).toBeInTheDocument();

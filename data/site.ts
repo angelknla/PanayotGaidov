@@ -3,6 +3,7 @@ import type { Locale, Localized } from './locales';
 const portfolioSections = ['games', 'fiction', 'film-tv'] as const;
 export type PortfolioSection = (typeof portfolioSections)[number];
 export const navSections = [...portfolioSections, 'contact', 'cv'] as const;
+export const screenCreditsAnchor = 'other-screen-credits';
 
 type IntroPart = string | { text: string; section: PortfolioSection };
 
@@ -22,7 +23,8 @@ type SiteCopy = {
   skip: string;
   explorePortfolio: string;
   exploreFiction: string;
-  exploreScreenCredits: string;
+  nextProject: string;
+  screenCreditsTitle: string;
   exploreGames: string;
   featuredAction: string;
   openWork: string;
@@ -69,7 +71,8 @@ export const siteCopy: Localized<SiteCopy> = {
     skip: 'Skip to content',
     explorePortfolio: 'Explore portfolio',
     exploreFiction: 'Explore fiction',
-    exploreScreenCredits: 'Explore screen credits',
+    nextProject: 'Next project',
+    screenCreditsTitle: 'Other screen credits',
     exploreGames: 'Explore Games',
     featuredAction: 'Explore the film',
     openWork: 'View project',
@@ -120,7 +123,8 @@ export const siteCopy: Localized<SiteCopy> = {
     skip: 'Към основното съдържание',
     explorePortfolio: 'Разгледай портфолиото',
     exploreFiction: 'Към литературата',
-    exploreScreenCredits: 'Към киното и телевизията',
+    nextProject: 'Следващ проект',
+    screenCreditsTitle: 'Други екранни проекти',
     exploreGames: 'Към игрите',
     featuredAction: 'Повече за филма',
     openWork: 'Към проекта',

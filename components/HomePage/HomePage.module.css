@@ -235,20 +235,25 @@
   list-style: none;
 }
 
+.screenCredits {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
 .creditList {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: clamp(1.4rem, 3vw, 2.2rem);
-  gap: 1.6rem clamp(2rem, 6vw, 4.5rem);
+  gap: clamp(0.85rem, 2.2vw, 1.5rem);
 }
 
 .creditList li {
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--border);
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  border: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .creditTitle {
   margin-bottom: 0.4rem;
+  font-size: clamp(1.2rem, 1.1rem + 0.62vw, 1.65rem);
 }
 
 .creditList .summary {

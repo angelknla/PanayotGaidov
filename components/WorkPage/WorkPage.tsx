@@ -1,8 +1,8 @@
 import FilmPreview from '@components/FilmPreview/FilmPreview';
 import ProjectImage from '@components/ProjectImage/ProjectImage';
-import { homeHref, type Locale } from '@data/locales';
-import { siteCopy } from '@data/site';
-import type { Work } from '@data/works';
+import { homeHref, type Locale, workHref } from '@data/locales';
+import { screenCreditsAnchor, siteCopy } from '@data/site';
+import { findNextWork, type Work } from '@data/works';
 import type { SampleRun } from '@data/writing';
 import Link from 'next/link';
 import styles from './WorkPage.module.css';
@@ -36,6 +36,7 @@ const WorkPage = ({ locale, work }: { locale: Locale; work: Work }) => {
   const site = siteCopy[locale];
   const copy = work.copy[locale];
   const title = work.title[locale];
+  const next = findNextWork(work.slug);
   const film = work.artwork && work.filmDetails;
   const isFiction = work.section === 'fiction';
   const backSection = work.section === 'film-tv' ? 'film-tv' : 'games';
@@ -64,15 +65,25 @@ const WorkPage = ({ locale, work }: { locale: Locale; work: Work }) => {
           <span aria-hidden="true">←</span>{' '}
           {backSection === 'film-tv' ? site.backToFilm : site.backToGames}
         </Link>
-        {isFiction && (
-          <Link
-            className="action-link action-button"
-            href={`${homeHref(locale)}#film-tv`}
-            prefetch={false}
-          >
-            {site.exploreScreenCredits} <span aria-hidden="true">→</span>
-          </Link>
-        )}
+        <Link
+          className={`action-link action-button ${styles.nextProject}`}
+          href={next ? workHref(locale, next.slug) : `${homeHref(locale)}#${screenCreditsAnchor}`}
+          prefetch={false}
+        >
+          <span>
+            {next ? (
+              <>
+                <small className={styles.nextLabel}>{site.nextProject}</small>{' '}
+                <span lang={next.title[locale] === next.title.en ? 'en' : locale}>
+                  {next.title[locale]}
+                </span>
+              </>
+            ) : (
+              site.screenCreditsTitle
+            )}
+          </span>
+          <span aria-hidden="true">→</span>
+        </Link>
       </div>
       <header className={styles.intro}>
         {!opening && <p className={styles.kind}>{copy.type}</p>}

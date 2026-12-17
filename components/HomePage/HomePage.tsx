@@ -4,7 +4,7 @@ import ProjectImage from '@components/ProjectImage/ProjectImage';
 import SectionHash from '@components/SectionHash/SectionHash';
 import { type Locale, workHref } from '@data/locales';
 import { portraits } from '@data/portraits';
-import { cvFiles, pdfDetails, screenCredits, siteCopy } from '@data/site';
+import { cvFiles, pdfDetails, screenCredits, screenCreditsAnchor, siteCopy } from '@data/site';
 import { featuredWork, type Work, works } from '@data/works';
 import Link from 'next/link';
 import styles from './HomePage.module.css';
@@ -112,15 +112,18 @@ const HomePage = ({ locale }: { locale: Locale }) => {
         <section className={styles.work} id="screen-credits" aria-labelledby="film-tv">
           <h2 id="film-tv">{copy.navigation['film-tv']}</h2>
           {renderProject(featuredWork)}
-          <ul className={styles.creditList}>
-            {screenCredits.map((credit) => (
-              <li key={credit.title.en}>
-                <h3 className={styles.creditTitle}>{credit.title[locale]}</h3>
-                <p className={styles.credit}>{credit.credit[locale]}</p>
-                <p className={styles.summary}>{credit.description[locale]}</p>
-              </li>
-            ))}
-          </ul>
+          <section className={styles.screenCredits} aria-labelledby={screenCreditsAnchor}>
+            <h3 id={screenCreditsAnchor}>{copy.screenCreditsTitle}</h3>
+            <ul className={styles.creditList}>
+              {screenCredits.map((credit) => (
+                <li key={credit.title.en}>
+                  <h4 className={styles.creditTitle}>{credit.title[locale]}</h4>
+                  <p className={styles.credit}>{credit.credit[locale]}</p>
+                  <p className={styles.summary}>{credit.description[locale]}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
           <div className={styles.sectionActions}>
             <a className="action-link" href={cvFiles.producer} download>
               {copy.producerCv} <span aria-hidden="true">↓</span>
