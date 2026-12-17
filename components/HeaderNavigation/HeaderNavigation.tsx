@@ -53,32 +53,32 @@ const HeaderNavigation = ({ locale, menuLabel, languageLabel, links }: HeaderNav
   }, [mobileOpen]);
 
   return (
-    <>
+    <div className={styles.headerNavigation}>
       <button
         type="button"
         className={styles.mobileTrigger}
         ref={mobileTrigger}
+        aria-label={menuLabel}
         aria-expanded={mobileOpen}
         aria-controls={navigationId}
         onClick={() => setMobileOpen((current) => !current)}
       >
-        {menuLabel}
-        <span className={styles.menuIcon} aria-hidden="true" />
+        <span className={styles.menuIcon} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
       </button>
 
       <nav ref={navigation} className={styles.nav} data-open={mobileOpen} id={navigationId}>
-        <div className={styles.sectionLinks}>
-          {links.map(({ href, label }) => (
-            <Link key={href} href={href} prefetch={false} onClick={closeNavigation}>
-              {label}
-            </Link>
-          ))}
-        </div>
-        <div className={styles.actions}>
-          <LanguageSwitcher locale={locale} label={languageLabel} onChoose={closeNavigation} />
-        </div>
+        {links.map(({ href, label }) => (
+          <Link key={href} href={href} prefetch={false} onClick={closeNavigation}>
+            {label}
+          </Link>
+        ))}
       </nav>
-    </>
+      <LanguageSwitcher locale={locale} label={languageLabel} onChoose={closeNavigation} />
+    </div>
   );
 };
 

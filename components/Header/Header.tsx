@@ -8,13 +8,16 @@ import styles from './Header.module.css';
 const Header = ({ locale }: { locale: Locale }) => {
   const copy = siteCopy[locale];
   const home = homeHref(locale);
+  const [givenName, ...surnameParts] = copy.name.split(' ');
 
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
         <Link className={styles.brand} href={home} prefetch={false}>
           <BrandMark size={34} locale={locale} />
-          {copy.name}
+          <span>
+            <span className={styles.givenName}>{givenName}</span> {surnameParts.join(' ')}
+          </span>
         </Link>
         <HeaderNavigation
           locale={locale}
